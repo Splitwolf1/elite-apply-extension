@@ -27,3 +27,6 @@ tsconfig.tsbuildinfo
 *.p12
 *service-account*.json
 *credentials*.json
+
+# Store image render scratch
+store/.html/

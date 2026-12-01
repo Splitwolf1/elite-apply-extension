@@ -482,7 +482,9 @@ async function connectWithToken(token: string, sender: chrome.runtime.MessageSen
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 function notify(title: string, message: string) {
-  chrome.notifications.create({ type: 'basic', iconUrl: 'assets/icon.png', title: `Elite Apply — ${title}`, message })
+  // The built icons have hashed names (icon128.plasmo.<hash>.png); assets/ isn't shipped.
+  const icon = chrome.runtime.getManifest().icons?.['128'] ?? ''
+  chrome.notifications.create({ type: 'basic', iconUrl: chrome.runtime.getURL(icon), title: `Elite Apply — ${title}`, message })
 }
 
 async function incrementBadge() {

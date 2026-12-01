@@ -48,7 +48,15 @@ if (target === 'store') {
   // Zip the cleaned build for upload (plasmo package would re-zip the raw build).
   const zip = `build/elite-apply-${manifest.version}-store.zip`
   if (existsSync(zip)) rmSync(zip)
-  const ps = `Compress-Archive -Path '${outDir}/*' -DestinationPath '${zip}'`
+  // Not Compress-Archive: Windows PowerShell 5 writes "static\background\index.js"
+  // style paths, which the Chrome Web Store rejects. Entries must use "/".
+  const ps = [
+    'Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem',
+    `$src = (Resolve-Path '${outDir}').Path`,
+    `$z = [IO.Compression.ZipFile]::Open((Join-Path (Get-Location) '${zip}'), 'Create')`,
+    'Get-ChildItem $src -Recurse -File | ForEach-Object { $name = $_.FullName.Substring($src.Length + 1).Replace([char]92, [char]47); [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($z, $_.FullName, $name) }',
+    '$z.Dispose()',
+  ].join('; ')
   const res = process.platform === 'win32'
     ? spawnSync('powershell.exe', ['-NoProfile', '-Command', ps], { stdio: 'inherit' })
     : spawnSync('sh', ['-c', `cd ${outDir} && zip -qr ../../${zip} .`], { stdio: 'inherit' })
