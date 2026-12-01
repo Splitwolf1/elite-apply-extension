@@ -24,7 +24,7 @@ Fills job applications on LinkedIn, Indeed, company career sites and every major
 ```
 Elite Apply fills job applications for you, from your own profile, and works through your job queue while you get on with your day.
 
-Connect it to your AiJobToolkit account and it can:
+Sign in with your Elite Apply account and it can:
 
 • Apply from your queue: LinkedIn Easy Apply, Indeed and company career sites (Greenhouse, Lever, Workday and more), in the browser where you're already signed in.
 • Answer from your profile: contact details, work history and screening questions. AI fills anything else from your résumé, and stops when it isn't sure.
@@ -38,7 +38,7 @@ You stay in control:
 • Set a daily limit per site and the times it runs.
 • Sign-ins, CAPTCHAs and legal questions are always handed to you. It never sees or stores your passwords.
 
-Your profile, answers, résumés and rules live in your AiJobToolkit account at aijobtoolkit.com. A free account is needed; some features (auto-apply, cover letters) need a paid plan.
+Your profile, answers, résumés and rules live in your Elite Apply account at aijobtoolkit.com. A free account is needed; some features (auto-apply, cover letters) need a paid plan.
 
 Support: support@aijobtoolkit.com
 ```
@@ -66,7 +66,7 @@ The screenshots show the extension's real popup with sample data (made-up jobs, 
 **Single purpose**:
 
 ```
-Elite Apply fills in job application forms for the signed-in user from their AiJobToolkit profile, and works through the jobs they have queued in their AiJobToolkit account.
+Elite Apply fills in job application forms for the signed-in user from their Elite Apply profile, and works through the jobs they have queued in their Elite Apply account.
 ```
 
 **Permission justifications**:
@@ -94,12 +94,7 @@ Certify all three:
 
 **Privacy policy URL**: https://aijobtoolkit.com/privacy
 
-> Reviewers check that the policy covers the extension. The current page doesn't mention it yet; add a section like the one below before submitting.
-
-```
-Chrome extension (Elite Apply)
-The Elite Apply extension connects to your AiJobToolkit account with a sign-in key stored in your browser. It reads your profile, saved answers and résumé from your account to fill job application forms, and sends the text of a job posting you are viewing to AiJobToolkit only when you ask it to check the job or write a cover letter. It reports each application's result (applied, skipped, needs you) to your account. It does not read or store passwords, does not track your browsing, and does not sell or share your data. Sign out in the extension, or revoke the key in Settings → Extension, to disconnect it.
-```
+The policy has an "Elite Apply Chrome Extension" section (https://aijobtoolkit.com/privacy#chrome-extension) covering what the extension reads and sends, and the Limited Use statement. Added 2026-12-01.
 
 ## Distribution tab
 
