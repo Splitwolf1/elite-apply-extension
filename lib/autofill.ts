@@ -286,9 +286,10 @@ async function fillText(el: HTMLInputElement | HTMLTextAreaElement, q: string, k
 }
 
 /**
- * For questions the rules don't cover, let the AI pick one of the options the
- * form actually offers. Legal and identity questions never reach here — they
- * are classified as workAuth/sponsorship/eeo and answered only from settings.
+ * Ask the server to pick one of the options the form actually offers. It
+ * answers background and identity questions (criminal record, government
+ * work, gender…) only from the user's saved profile answers and returns
+ * nothing when those don't cover it, so the question is left for the user.
  */
 async function aiPick(question: string, options: string[], ctx: FillContext): Promise<number> {
   const real = options.map((o, i) => [o.trim(), i] as const).filter(([o]) => o && !/^(select|choose|--)/i.test(o))
@@ -302,6 +303,12 @@ async function aiPick(question: string, options: string[], ctx: FillContext): Pr
 }
 
 async function pick(kind: FieldKind, q: string, options: string[], ctx: FillContext): Promise<number> {
+  if (kind === 'eeo') {
+    // The server answers from the user's saved self-identification (it never
+    // guesses); with nothing saved, "prefer not to say".
+    const saved = await aiPick(q, options, ctx)
+    return saved >= 0 ? saved : options.findIndex((o) => DECLINE.test(o))
+  }
   const idx = chooseOption(kind, options, ctx)
   if (idx >= 0 || kind !== 'unknown') return idx
   // A question that offers "prefer not to say" is voluntary self-identification

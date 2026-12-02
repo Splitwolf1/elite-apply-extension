@@ -1,7 +1,7 @@
-# Chrome Web Store listing: Elite Apply 1.2.0
+# Chrome Web Store listing: Elite Apply 1.3.0
 
 Upload: https://chrome.google.com/webstore/devconsole
-Package: `build/elite-apply-1.2.0-store.zip` (rebuild with `npm run package:store`)
+Package: `build/elite-apply-1.3.0-store.zip` (rebuild with `npm run package:store`)
 Images: `store/images/` (rebuild with `node store/make-assets.mjs` and `node store/make-icon.cjs`)
 
 Paste each section into the matching field in the Developer Dashboard.
@@ -10,7 +10,7 @@ Paste each section into the matching field in the Developer Dashboard.
 
 ## Package tab
 
-Upload `build/elite-apply-1.2.0-store.zip`. The version (1.2.0) must be higher than the last one you uploaded.
+Upload `build/elite-apply-1.3.0-store.zip`. The version (1.3.0) must be higher than the last one you uploaded. 1.3.0: identity questions (gender, pronouns, ethnicity, disability, veteran) use the answers saved in the user's profile; background questions are never guessed.
 
 ## Store listing tab
 
