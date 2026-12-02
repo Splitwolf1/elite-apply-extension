@@ -71,20 +71,20 @@ Elite Apply fills in job application forms for the signed-in user from their Eli
 
 **Permission justifications**:
 
-- **storage**: `Stores the user's sign-in key for their AiJobToolkit account, the on/off switch, and the progress of the application currently being filled, so it survives the service worker restarting.`
+- **storage**: `Stores the user's sign-in key for their Elite Apply account, the on/off switch, and the progress of the application currently being filled, so it survives the service worker restarting.`
 - **alarms**: `Checks the user's job queue once a minute while the extension is turned on, and enforces time limits on an application in progress.`
 - **notifications**: `Tells the user when an application needs them (a sign-in, CAPTCHA or unanswered question) or when the queue is paused.`
 - **tabs**: `Opens each queued job's application page in a minimised window, follows it when the site redirects to a new tab, and reads the active tab's URL so "Autofill this page" acts on the page the user is looking at.`
 - **scripting**: `Injects the form-filling script into the application page (including the employer's career-site frames) when the user clicks "Autofill this page" or a queued job is opened.`
-- **Host permission (aijobtoolkit.com)**: `Talks to the user's own AiJobToolkit account to fetch their profile, answers, résumé and job queue, and to record each application's result.`
+- **Host permission (aijobtoolkit.com)**: `Talks to the user's own Elite Apply account to fetch their profile, answers, résumé and job queue, and to record each application's result.`
 - **Content script on all sites (`<all_urls>`)**: `Job applications are hosted on thousands of different employer and ATS domains (Greenhouse, Lever, Workday, iCIMS, company sites, etc.), so the form filler must be able to run on any page the user opens to apply. It does nothing on a page until the user clicks "Autofill this page" or the page belongs to a job from their queue, and it never reads passwords.`
 
 **Remote code**: No, I am not using remote code. (All JavaScript is in the package; the server returns data only.)
 
 **Data usage** — tick these:
 - [x] Personally identifiable information (name, email, phone, address from the user's profile, used to fill forms)
-- [x] Authentication information (the extension sign-in key for the user's AiJobToolkit account; it never handles site passwords)
-- [x] Website content (the text of the job posting the user is viewing, sent to AiJobToolkit for the ATS check and cover letter)
+- [x] Authentication information (the extension sign-in key for the user's Elite Apply account; it never handles site passwords)
+- [x] Website content (the text of the job posting the user is viewing, sent to Elite Apply for the ATS check and cover letter)
 - [ ] Health, financial and payment, personal communications, location, web history, user activity — not collected
 
 Certify all three:
