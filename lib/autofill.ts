@@ -312,9 +312,13 @@ async function pick(kind: FieldKind, q: string, options: string[], ctx: FillCont
   const idx = chooseOption(kind, options, ctx)
   if (idx >= 0 || kind !== 'unknown') return idx
   // A question that offers "prefer not to say" is voluntary self-identification
-  // (age, gender, ethnicity…): decline rather than let the AI guess.
+  // (visible minority, Indigenous, age…). The server answers it only from what
+  // the user saved in their profile, never a guess; nothing saved → decline.
   const decline = options.findIndex((o) => DECLINE.test(o))
-  if (decline >= 0) return decline
+  if (decline >= 0) {
+    const saved = await aiPick(q, options, ctx)
+    return saved >= 0 ? saved : decline
+  }
   return aiPick(q, options, ctx)
 }
 
