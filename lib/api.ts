@@ -15,13 +15,30 @@ async function apiFetch(path: string, init?: RequestInit) {
       'X-Extension-Token': token,
       ...(init?.headers ?? {}),
     },
+  }).catch(() => {
+    throw new Error('Can’t reach Elite Apply. Check your internet connection and try again.')
   })
 
-  if (!res.ok) {
-    const text = await res.text().catch(() => res.statusText)
-    throw new Error(text)
-  }
+  if (!res.ok) throw new Error(await friendlyError(res))
   return res
+}
+
+/**
+ * A sentence a person can act on. Error pages (nginx's 502 while the site
+ * restarts, say) used to reach the popup as raw HTML.
+ */
+async function friendlyError(res: Response): Promise<string> {
+  const type = res.headers.get('content-type') ?? ''
+  if (type.includes('application/json')) {
+    const body = await res.json().catch(() => null)
+    if (typeof body?.error === 'string' && body.error.length < 200) return body.error
+  }
+  if (res.status === 401) return 'Your sign-in has expired. Open Elite Apply and sign in again.'
+  if (res.status === 403) return 'Your plan doesn’t include this yet.'
+  if (res.status === 404) return 'Not found. Check your profile on the Elite Apply website.'
+  if (res.status === 429) return 'Too many requests. Wait a minute and try again.'
+  if (res.status >= 500) return 'The Elite Apply website isn’t responding (it may be restarting). Try again in a minute.'
+  return `Something went wrong (error ${res.status}). Try again.`
 }
 
 const json = async (path: string, init?: RequestInit) => (await apiFetch(path, init)).json()

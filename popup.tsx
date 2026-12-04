@@ -108,6 +108,10 @@ export default function Popup() {
     return t?.id ? await chrome.tabs.sendMessage(t.id, { type: 'EA_PAGE_TEXT' }).catch(() => null) as { title: string; text: string } | null : null
   }
   const autofillThisPage = async () => {
+    if (!enabled) {
+      setFillMsg({ text: 'Elite Apply is switched off. Turn it on with the switch at the top, then press Autofill again.', tone: 'warn' })
+      return
+    }
     setFilling(true); setFillMsg({ text: 'Working…', tone: 'info' })
     const [t] = await chrome.tabs.query({ active: true, currentWindow: true })
     const res = await chrome.runtime.sendMessage({ type: 'AUTOFILL_TAB', tabId: t?.id }).catch(() => null)
